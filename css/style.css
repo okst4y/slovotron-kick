@@ -1,0 +1,614 @@
+@import url("reset.css");
+
+/* core */
+
+body {
+    background-color: #151515;
+    color: #FFF;
+    font-size: 20px;
+    font-family: "Google Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "GRAD" 0;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+b {
+    font-weight: bold;
+}
+
+a {}
+
+a:hover {
+    opacity: 0.9;
+}
+
+.page-width {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+nav {
+    font-size: 30px;
+}
+
+nav ul {
+    display: flex;
+    gap: 10px;
+}
+
+nav li {
+    padding: 10px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+nav li span {
+    display: block;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+nav li:hover {
+    background-color: #333;
+}
+
+nav li:hover span {
+    transform: rotate(10deg);
+}
+
+nav li:active span {
+    transform: rotate(10deg) scale(1.2);
+    filter: brightness(1.2);
+}
+
+#menu-button-tip {
+    display: none;
+    opacity: 0.4;
+}
+
+#menu-button-tip:hover {
+    opacity: 1;
+}
+
+section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.content-box {}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    position: relative;
+    color: #FFF;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kick-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: #53FC18;
+    color: #0b0e0f;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    transform: translateY(-2px);
+}
+
+.kick-status-pill {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(83, 252, 24, 0.12);
+    border: 1px solid rgba(83, 252, 24, 0.35);
+    color: #53FC18;
+    cursor: default;
+    align-self: center;
+}
+
+.kick-status-pill[data-state="connecting"],
+.kick-status-pill[data-state="reconnecting"] {
+    background: rgba(255, 196, 0, 0.14);
+    border-color: rgba(255, 196, 0, 0.4);
+    color: #ffd166;
+}
+
+.kick-status-pill[data-state="not_found"],
+.kick-status-pill[data-state="relay_required"] {
+    background: rgba(255, 75, 75, 0.14);
+    border-color: rgba(255, 75, 75, 0.4);
+    color: #ff6b6b;
+}
+
+body.obs-overlay .kick-status-pill {
+    display: none !important;
+}
+
+.logo:hover {
+    opacity: 1;
+}
+
+.logo .level {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    font-size: 11px;
+    color: #777;
+}
+
+.logo:hover .icon {
+    animation: brain-pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes brain-pulse {
+
+    from,
+    to {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+#info {
+    text-align: center;
+}
+
+#menu-timer {
+    display: none;
+    font-family: monospace;
+}
+
+#menu-button-restart {
+    display: none;
+}
+
+#manual-guess-form {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #222;
+}
+
+#manual-guess-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #FFF;
+    font: inherit;
+}
+
+#manual-guess-input:focus {
+    outline: 2px solid #777;
+}
+
+#manual-guess-submit {
+    width: auto;
+    white-space: nowrap;
+}
+
+.guessing {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    /* max-height: 2000px; */
+}
+
+.guessing>* {
+    flex: 1;
+}
+
+.guessing .msg.last-words {
+    border: 1px solid #DDD;
+}
+
+.guessing .msg {
+    display: grid;
+    /* Начальное состояние анимации (схлопнут) */
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-bottom: 0;
+    /* Запускаем анимацию при появлении */
+    animation: openMsg 0.2s ease-out forwards;
+}
+
+.guessing .msg.repeated .distance {
+    color: #b1b1b1;
+}
+
+.guessing .msg .msg-content {
+    /* overflow: hidden; */
+    /* Скрываем то, что не влезает при анимации. Потенциально наличие overflow правильнее, но я тестила оба варианта и не заметила разницы.. мб вернуться к этому в будущем. */
+    border: 1px solid transparent;
+    border-radius: 10px;
+    position: relative;
+    background-color: lab(16.1051% -1.18239 -11.7533);
+}
+
+.guessing .word-and-distance {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px 10px;
+}
+
+.guessing .iwawwa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    height: 52px;
+}
+
+.guessing .iwawwa img {
+    max-height: 42px;
+}
+
+.guessing .word {
+    z-index: 1;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.banword-text {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+.banword-first {
+    display: inline-block;
+}
+
+.banword-blur {
+    display: inline-block;
+    filter: blur(6px);
+    user-select: none;
+    pointer-events: none;
+}
+
+.guessing .distance {
+    z-index: 1;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.guessing .bg {
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.guessing .name {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+.guessing .last-words .name {
+    display: none;
+}
+
+footer.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer.main .github-link img {
+    width: 80px;
+}
+
+footer.tech-things {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+}
+
+footer.obs-overlay-footer {
+    display: none;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+footer.obs-overlay-footer button {
+    max-width: fit-content;
+}
+
+.ui-cols {
+    display: flex;
+    align-items: flex-start;
+}
+
+.ui-cols>* {
+    flex: 1;
+}
+
+.button,
+button,
+input[type="button"],
+input[type="submit"] {
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+    padding: 15px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #055c05;
+    color: #FFF;
+    font-size: 18px;
+    display: inline-block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.button:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    /* background-color: #444; */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.1);
+}
+
+.button:active,
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.button:disabled,
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled {
+    background-color: #555;
+}
+
+@keyframes fadeInOpacity {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes openMsg {
+    0% {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(-20px);
+        margin-bottom: 0;
+    }
+
+    100% {
+        grid-template-rows: 1fr;
+        /* 1fr = 100% реальной высоты контента */
+        opacity: 1;
+        transform: translateY(0);
+        margin-bottom: 10px;
+        /* Финальный отступ между сообщениями */
+    }
+}
+
+/* custom background */
+
+body.has-custom-bg {}
+
+body.has-custom-bg .guessing .msg .msg-content {
+    background-color: rgba(16, 16, 24, 0.78);
+}
+
+body.has-custom-bg #info {
+    background-color: rgba(34, 34, 34, 0.82);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+body.has-custom-bg #manual-guess-form {
+    background-color: rgba(34, 34, 34, 0.82);
+}
+
+#custom-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* error overlay */
+
+.error-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 20px;
+    z-index: 9999;
+    animation: fadeInOpacity 0.5s ease-in-out;
+}
+
+.error-overlay .error-content {
+    max-width: 600px;
+}
+
+.error-overlay .error-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.error-overlay .error-close-btn {
+    margin-top: 24px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* временный фикс для обс и Квантума */
+@media all and (max-width: 800px) {
+
+    header.main {
+        padding-top: 7px;
+        padding-bottom: 15px;
+    }
+
+    section {
+        margin-bottom: 30px;
+    }
+
+    #winner .title {
+        display: none;
+    }
+
+    /* hide 4 and 5 elements */
+    #leaderboard .list *:nth-child(n+4) {
+        display: none;
+    }
+
+    /* remove border from 3 elements */
+    #leaderboard .list *:nth-child(3) {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    #statistic,
+    #leaderboard {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    #statistic .title,
+    #leaderboard .title {
+        margin-bottom: 10px;
+    }
+}
+
+@media all and (max-width: 550px) {
+    #manual-guess-form {
+        flex-direction: column;
+    }
+
+    #manual-guess-submit {
+        width: 100%;
+    }
+}
+
+/* Специальные стили для режима obs-overlay */
+/* .obs-overlay nav */
+.obs-overlay #info,
+.obs-overlay #manual-guess,
+.obs-overlay footer.main,
+.obs-overlay footer.tech-things {
+    display: none;
+}
+
+.obs-overlay nav li:not(#menu-timer) {
+    display: none !important;
+}
+
+.obs-overlay header.main {
+    padding-top: 7px;
+    padding-bottom: 15px;
+}
+
+.obs-overlay section {
+    margin-bottom: 30px;
+}
+
+.obs-overlay .obs-overlay-footer {
+    display: flex;
+}
+
+.obs-overlay #winner .title {
+    display: none;
+}
+
+/* hide 4 and 5 elements */
+.obs-overlay #leaderboard .list *:nth-child(n+4) {
+    display: none;
+}
+
+/* remove border from 3 elements */
+.obs-overlay #leaderboard .list *:nth-child(3) {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.obs-overlay #statistic,
+.obs-overlay #leaderboard {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.obs-overlay #statistic .title,
+.obs-overlay #leaderboard .title {
+    margin-bottom: 10px;
+}
+
+.obs-overlay .guessing .last-words,
+.obs-overlay .guessing .best-match {
+    transition: opacity 0.6s ease;
+}
+
+.obs-overlay.overlay-words-idle .guessing .last-words,
+.obs-overlay.overlay-words-idle .guessing .best-match {
+    opacity: var(--overlay-idle-opacity, 0.35);
+}

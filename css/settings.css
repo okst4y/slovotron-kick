@@ -1,0 +1,262 @@
+#settings {
+
+    /* max-width: 300px; */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#settings .main-settings-box {
+    background-color: #222;
+    margin-bottom: 40px;
+    padding: 20px;
+    border-radius: 10px;
+
+
+}
+
+#settings .obs-link-box {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto 40px;
+}
+
+#settings .obs-link-box .setting input {
+    max-width: none;
+    width: 100%;
+}
+
+#settings .obs-link-box .setting input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#settings .obs-link-box .setting .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#settings .obs-link-box .copy-icon {
+    width: 24px;
+    cursor: pointer;
+}
+
+#settings .obs-link-box .copy-icon:hover {
+    opacity: 0.7;
+    transform: scale(1.1);
+}
+
+#settings .settings-items-wrapper {
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+@media all and (max-width: 550px) {
+    #settings .settings-items-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+#settings .setting {
+    margin-bottom: 20px;
+}
+
+#settings .setting .title {
+    margin-bottom: 7px;
+}
+
+#settings .setting input {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #333;
+    color: #FFF;
+    font-size: 18px;
+}
+
+#settings .setting input:focus {
+    outline: 2px solid #777;
+}
+
+#settings .setting input:invalid {
+    outline: 2px solid rgba(255, 0, 0, 0.5);
+}
+
+/* Match the dropdown to the text/number inputs, with a themed caret */
+#settings .setting select {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    padding-right: 36px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #FFF;
+    font-size: 18px;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5' fill='none' stroke='%23bbb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+#settings .setting select:focus {
+    outline: 2px solid #777;
+}
+
+#settings .setting select option {
+    background-color: #333;
+    color: #FFF;
+}
+
+#settings .backend-warning {
+    margin-top: 8px;
+    max-width: 300px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid #8a6d1a;
+    background: rgba(255, 193, 7, 0.12);
+    color: #ffd87a;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#settings .setting:last-child {
+    margin-bottom: 0;
+}
+
+#settings .setting input[type="checkbox"] {
+    accent-color: #055c05;
+    width: 2em;
+    height: 2em;
+}
+
+#settings .checkbox-container {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+#settings .checkbox-container .title {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+#settings button {
+    margin-top: 2px;
+}
+
+#settings .bg-settings-box {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto 40px;
+}
+
+#settings .bg-file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bg-file-label {
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: #055c05;
+    color: #FFF;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.bg-file-label:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+#bg-file-input {
+    display: none;
+}
+
+#bg-file-name {
+    color: #aaa;
+    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#bg-clear-btn {
+    background-color: #5c0505;
+    padding: 10px 16px;
+    font-size: 16px;
+    width: auto;
+}
+
+#bg-opacity-section {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    margin-top: 14px;
+}
+
+#settings .setting input[type="range"] {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    background: transparent;
+    border: none;
+    accent-color: #055c05;
+    cursor: pointer;
+}
+
+#bg-opacity-value {
+    min-width: 42px;
+    text-align: right;
+    color: #aaa;
+    font-size: 16px;
+}
+
+body.has-custom-bg #settings .main-settings-box,
+body.has-custom-bg #settings .obs-link-box,
+body.has-custom-bg #settings .bg-settings-box {
+    background-color: rgba(34, 34, 34, 0.82);
+}
+
+#settings .avatar-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 300px;
+}
+
+#settings .avatar {
+    position: absolute;
+    display: none;
+    right: 5px;
+    top: 5px;
+    border-radius: 5px;
+    width: 32px;
+    height: 32px;
+}

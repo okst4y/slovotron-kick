@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словотрон (Kick) — игра для стримов на Kick</title>
+    <meta name="description"
+        content="Интерактивная браузерная игра в ассоциативное угадывание слов с интеграцией чата Kick и оверлеем для OBS. Зрители стрима угадывают секретное слово по смысловой близости.">
+    <meta name="keywords"
+        content="словотрон, kick игра, кик игра, контекстно рф, wordgun, игра со зрителями, оверлей для стрима, интерактив для стрима, игра в слова, ассоциации">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#151515">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Словотрон Kick">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Словотрон — Интерактивная игра для Kick-стримов">
+    <meta property="og:description"
+        content="Интерактивная игра в ассоциативное угадывание слов с интеграцией чата Kick и оверлеем для OBS. Угадывайте секретные слова вместе со зрителями!">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=1.0.0">
+    <link rel="stylesheet" href="css/settings.css?v=1.0.0">
+    <link rel="stylesheet" href="css/leaderboard.css?v=1.0.0">
+    <link rel="stylesheet" href="css/tips.css?v=1.0.0">
+    <link rel="stylesheet" href="css/feedback.css?v=1.0.0">
+    <!-- Эффекты конфетти -->
+    <script src="js/libs/tsparticles.confetti.bundle-v3.9.1.min.js"></script>
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="custom-background"></div>
+    <div class="page-width">
+        <header class="main">
+            <a href="./" class="logo" title="Словотрон (Kick)"
+                onclick="return confirm('Вы уверены, что хотите сбросить текущую игру?')">
+                <span class="icon">🧠</span>
+                <h1>СЛОВОТРОН</h1>
+                <span class="kick-badge">KICK</span>
+            </a>
+            <nav>
+                <ul>
+                    <li id="kick-chat-status" class="kick-status-pill" style="display: none;"></li>
+                    <li id="menu-timer"> 00 </li>
+                    <li id="menu-button-restart" class="restart">
+                        <span title="Рестарт">🔄</span>
+                    </li>
+                    <li id="menu-button-tip" class="tip">
+                        <span title="Получить подсказку">💡</span>
+                    </li>
+                    <li id="menu-button-info" class="info">
+                        <span title="Помощь">ℹ️</span>
+                    </li>
+                    <li id="menu-button-leaderboard" class="leaderboard">
+                        <span title="Лидерборд">🏆</span>
+                    </li>
+                    <li id="menu-button-settings" class="settings">
+                        <span title="Настройки">⚙️</span>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <section id="info" class="content-box">
+            <div>Привет 👋 Укажи в настройках название своего Kick-канала и затем начинайте писать в чате слова. Чем
+                меньше цифра справа от слова — тем ближе вы к отгадке! Удачи <span id="test-win-btn">🎉</span></div>
+        </section>
+        <section id="tip-progress" class="content-box">
+            <div class="bar">
+                <div class="label">!подсказка</div>
+                <div class="bulb">💡</div>
+                <div id="tip-progress-fill"></div>
+                <div class="count">
+                    <div id="tip-count-current">0</div>
+                    <div class="sep">/</div>
+                    <div id="tip-count-total">0</div>
+                </div>
+            </div>
+        </section>
+        <section id="settings" class="content-box" style="display: none;">
+            <div class="main-settings-box">
+                <div class="ui-cols settings-items-wrapper">
+                    <div class="ui-col">
+                        <div class="setting">
+                            <div class="title">Имя канала на Kick</div>
+                            <div class="avatar-container">
+                                <input type="text" id="channel-name" name="channel_name" placeholder="xqc или kick.com/ваш_ник" required>
+                                <img id="setting-avatar" class="avatar">
+                            </div>
+                        </div>
+                        <div class="setting">
+                            <div class="title">Перезапуск игры после победы (секунды)</div>
+                            <input type="number" id="restart-time" name="restart_time" placeholder="20" min="0">
+                        </div>
+                        <div class="setting">
+                            <div class="title" for="win-sound-url">Ссылка на звук победы</div>
+                            <input type="url" id="win-sound-url" name="win_sound_url"
+                                placeholder="Например: https://test.ru/win.mp3">
+                        </div>
+                    </div>
+                    <div class="ui-col">
+                        <div class="setting">
+                            <div class="title">Источник слов</div>
+                            <select id="game-backend" name="game_backend">
+                                <option value="kontekstno">контекстно.рф</option>
+                                <option value="wordgun">wordgun.ru</option>
+                            </select>
+                            <div id="backend-warning" class="backend-warning" style="display: none;"> ⚠️ wordgun.ru
+                                может работать некорректно с российских IP-адресов. Если игра не запускается,
+                                используйте VPN или выберите контекстно.рф. </div>
+                        </div>
+                        <div class="setting wordgun-setting" style="display: none;">
+                            <div class="title">Сложность</div>
+                            <select id="wordgun-difficulty" name="wordgun_difficulty">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="setting checkbox-container">
+                            <label class="title" for="win-avatar-enable">Показывать аватарку победителя?</label>
+                            <div>
+                                <input type="checkbox" id="win-avatar-enable">
+                            </div>
+                        </div>
+                        <div class="setting checkbox-container" style="display: none;">
+                            <label class="title" for="win-notification-enable">Сообщать о победе в чате?</label>
+                            <div>
+                                <input type="checkbox" id="win-notification-enable">
+                            </div>
+                        </div>
+                        <div class="setting checkbox-container">
+                            <label class="title" for="sound-enable">Включить звук?</label>
+                            <div>
+                                <input type="checkbox" id="sound-enable" checked>
+                            </div>
+                        </div>
+                        <div class="setting checkbox-container">
+                            <label class="title" for="manual-guess-enable"
+                                title="Возможность проверять слова прямо на сайте, не открывая чат Kick.">Показывать
+                                поле для ввода слов?</label>
+                            <div>
+                                <input type="checkbox" id="manual-guess-enable">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="save-buttton-wrapper">
+                    <div class="setting">
+                        <button id="save-settings-btn" disabled>Сохранить</button>
+                    </div>
+                </div>
+            </div>
+            <div class="obs-link-box">
+                <div class="setting">
+                    <div class="title">
+                        <span>Оверлей для OBS</span>
+                        <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                            <path fill="currentColor"
+                                d="M288 64C252.7 64 224 92.7 224 128L224 384C224 419.3 252.7 448 288 448L480 448C515.3 448 544 419.3 544 384L544 183.4C544 166 536.9 149.3 524.3 137.2L466.6 81.8C454.7 70.4 438.8 64 422.3 64L288 64zM160 192C124.7 192 96 220.7 96 256L96 512C96 547.3 124.7 576 160 576L352 576C387.3 576 416 547.3 416 512L416 496L352 496L352 512L160 512L160 256L176 256L176 192L160 192z" />
+                        </svg>
+                    </div>
+                    <div class="obs-link">
+                        <input type="text" id="obs-link" name="obs_link" placeholder="Сначала заполните название канала"
+                            disabled required>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-settings-box">
+                <div class="setting">
+                    <div class="title">Фоновое изображение</div>
+                    <div class="bg-file-row">
+                        <label class="bg-file-label" for="bg-file-input">Выбрать файл</label>
+                        <input type="file" id="bg-file-input" accept="image/*">
+                        <span id="bg-file-name">Файл не выбран</span>
+                        <button id="bg-clear-btn" style="display: none">Удалить</button>
+                    </div>
+                    <div id="bg-opacity-section">
+                        <span>Прозрачность:</span>
+                        <input type="range" id="bg-opacity-slider" min="0" max="100" value="100">
+                        <span id="bg-opacity-value">100%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="leaderboard-statistic" style="display: none;">
+            <div id="leaderboard">
+                <div class="title">🏆 Топ Победителей</div>
+                <div class="list"></div>
+                <div class="controls">
+                    <button class="reset-leaderboard-btn reset-btn">Сбросить таблицу</button>
+                </div>
+            </div>
+            <div id="statistic">
+                <div class="title">Статистика за раунд:</div>
+                <div class="container">
+                    <div>Кол-во участников:</div>
+                    <div id="uniq-users">0</div>
+                </div>
+                <div class="container">
+                    <div>Уникальных слов:</div>
+                    <div id="uniq-words">0</div>
+                </div>
+                <div class="container">
+                    <div>Повторных слов:</div>
+                    <div id="repeated-words">0</div>
+                </div>
+                <div class="container">
+                    <div>Длительность раунда:</div>
+                    <div id="round-time">0</div>
+                </div>
+            </div>
+        </section>
+        <section id="winner" style="display: none;">
+            <div class="winner-decorations">
+                <span class="emoji-decor decor-crown">👑</span>
+                <span class="emoji-decor decor-trophy">🏆</span>
+                <span class="emoji-decor decor-star-1">⭐</span>
+                <span class="emoji-decor decor-star-2">✨</span>
+                <span class="emoji-decor decor-party">🎉</span>
+            </div>
+            <div class="title">Победитель: </div>
+            <div class="content">
+                <div class="winner-avatar-wrapper">
+                    <img alt="" id="winner-avatar">
+                </div>
+                <div class="winner-name"></div>
+            </div>
+        </section>
+        <section class="restart-timer" style="display: none;">
+            <span>Перезапуск через: </span>
+            <span id="restart-timer-value">0</span>
+        </section>
+        <section id="manual-guess" class="content-box" style="display: none;">
+            <form id="manual-guess-form">
+                <input type="text" id="manual-guess-input" aria-label="Слово для проверки" placeholder="Введите слово"
+                    minlength="2" maxlength="30" autocomplete="off" required>
+                <button type="submit" id="manual-guess-submit">Проверить</button>
+            </form>
+        </section>
+        <section class="guessing">
+            <div class="last-words"></div>
+            <div class="best-match"></div>
+        </section>
+    </div>
+    <footer class="obs-overlay-footer page-width">
+        <button class="reset-btn reset-leaderboard-btn">Сбросить таблицу лидеров</button>
+    </footer>
+    <footer class="tech-things">
+        <span id="remove-test-user-from-leaderboard" title="удалить тестового пользователя из таблицы лидеров">.</span>
+    </footer>
+    <!-- Клиент чата Kick и основные скрипты игры -->
+    <script src="js/kick-chat.js?v=1.0.0"></script>
+    <script src="js/config.js?v=1.0.0"></script>
+    <script src="js/api.js?v=1.0.0"></script>
+    <script src="js/banwords.js?v=1.0.0"></script>
+    <script src="js/easter_eggs.js?v=1.0.0"></script>
+    <script src="js/ws.js?v=1.0.0"></script>
+    <script src="js/settings.js?v=1.0.0"></script>
+    <script src="js/background.js?v=1.0.0"></script>
+    <script src="js/leaderboard.js?v=1.0.0"></script>
+    <script src="js/tips.js?v=1.0.0"></script>
+    <script src="js/confetti.js?v=1.0.0"></script>
+    <script src="js/feedback.js?v=1.0.0"></script>
+    <script src="js/init.js?v=1.0.0"></script>
+    <script src="js/analytics.js?v=1.0.0"></script>
+</body>
+
+</html>
